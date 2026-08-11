@@ -91,9 +91,7 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-# --------------------------------------------------------------------------
-# Configuration
-# --------------------------------------------------------------------------
+# Configuration.
 
 DATA_DIR = "data"
 ATTENDANCE_CSV = "attendance.csv"
@@ -122,9 +120,7 @@ REPORTED = {
 }
 
 
-# --------------------------------------------------------------------------
 # Data loading (guarded: never raises when the data files are missing)
-# --------------------------------------------------------------------------
 
 def load_data(data_dir: str = DATA_DIR) -> pd.DataFrame | None:
     """Load and merge attendance + weather CSVs, or return None if absent.
@@ -153,9 +149,7 @@ def load_data(data_dir: str = DATA_DIR) -> pd.DataFrame | None:
     return merged.sort_values("date").reset_index(drop=True)
 
 
-# --------------------------------------------------------------------------
-# Step 1-2: detrend attendance decay per group, convert to % of group size
-# --------------------------------------------------------------------------
+# Step 1-2: detrend attendance decay per group, convert to % of group size.
 
 def detrend_attendance(df: pd.DataFrame) -> pd.DataFrame:
     """Remove each group's linear attendance-decay trend.
@@ -179,9 +173,7 @@ def detrend_attendance(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(parts).sort_values("date").reset_index(drop=True)
 
 
-# --------------------------------------------------------------------------
-# Step 3: rain classification (WMO / NWS thresholds)
-# --------------------------------------------------------------------------
+# Step 3: rain classification (wmo / nws thresholds)
 
 def classify_rain(precipitation_mm: float) -> str:
     """Classify a day's precipitation sum as none/light/moderate/heavy."""
@@ -194,9 +186,7 @@ def classify_rain(precipitation_mm: float) -> str:
     return "none"
 
 
-# --------------------------------------------------------------------------
-# Steps 4-5: Welch's t-tests, rain vs. no-rain
-# --------------------------------------------------------------------------
+# Steps 4-5: Welch's t-tests, rain vs. no-rain.
 
 def welch_rain_test(pooled: pd.DataFrame, rain_threshold_mm: float):
     """Welch's t-test of residual attendance on dry vs. rainy days.
@@ -218,9 +208,7 @@ def welch_rain_test(pooled: pd.DataFrame, rain_threshold_mm: float):
     }
 
 
-# --------------------------------------------------------------------------
-# Step 6: simple linear regression on wind
-# --------------------------------------------------------------------------
+# Step 6: simple linear regression on wind.
 
 def wind_regression(pooled: pd.DataFrame):
     """Regress residual attendance on daily max wind speed."""
@@ -231,9 +219,7 @@ def wind_regression(pooled: pd.DataFrame):
     return {"slope": fit.slope, "p": fit.pvalue, "r_squared": fit.rvalue ** 2}
 
 
-# --------------------------------------------------------------------------
-# Step 7: multiple regression on rain + wind
-# --------------------------------------------------------------------------
+# Step 7: multiple regression on rain + wind.
 
 def rain_wind_regression(pooled: pd.DataFrame):
     """OLS of residual attendance on precipitation and wind together.
@@ -247,9 +233,7 @@ def rain_wind_regression(pooled: pd.DataFrame):
     return {"r_squared": model.rsquared, "p": model.f_pvalue, "model": model}
 
 
-# --------------------------------------------------------------------------
-# Optional figures
-# --------------------------------------------------------------------------
+# Optional figures.
 
 def make_figures(pooled: pd.DataFrame, outdir: str = "figures") -> None:
     """Save the report's key plots (skips quietly if matplotlib is absent)."""
@@ -306,9 +290,7 @@ def make_figures(pooled: pd.DataFrame, outdir: str = "figures") -> None:
     print(f"Figures saved to {outdir}/")
 
 
-# --------------------------------------------------------------------------
-# Reporting
-# --------------------------------------------------------------------------
+# Reporting.
 
 def print_reported_reference() -> None:
     """Print the results reported in the original analysis."""
