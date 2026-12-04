@@ -1,6 +1,6 @@
 # Attendance vs. Weather
 
-[![CI](https://github.com/iwang-1/attendance-weather-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/iwang-1/attendance-weather-analysis/actions/workflows/ci.yml)
+[![CI](https://github.com/iwang-1/weather-attendance/actions/workflows/ci.yml/badge.svg)](https://github.com/iwang-1/weather-attendance/actions/workflows/ci.yml)
 
 Does bad weather make people skip a regularly scheduled session? This is a small observational study of 32 attendance counts at two recurring sessions against daily weather. The headline finding is a negative one: a rain effect that looks significant (p = 0.025) disappears (p = 0.07) once trivially small 0.1 mm "rain" days are no longer counted as rain.
 
