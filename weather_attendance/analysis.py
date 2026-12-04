@@ -75,7 +75,7 @@ small (0.1 mm) "rain" days and is likely noise from the small sample.
 Usage::
 
     pip install -r requirements.txt
-    python weather_attendance_analysis.py [--data-dir data] [--figures]
+    python -m weather_attendance [--data-dir data] [--figures]
 
 If the data files are absent, the script prints the expected schema and
 the reported reference results instead of failing.
