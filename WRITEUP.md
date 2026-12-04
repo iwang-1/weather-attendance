@@ -29,4 +29,4 @@ There is no statistically robust evidence that weather affects attendance in thi
 
 ## Notes
 
-The analysis code lives in [`weather_attendance_analysis.py`](weather_attendance_analysis.py). It was reconstructed from the original project report; the original notebook and observational data are not yet included and will be added.
+The analysis code lives in [`weather_attendance/analysis.py`](weather_attendance/analysis.py). It was reconstructed from the original project report; the original notebook and observational data are not yet included and will be added.
