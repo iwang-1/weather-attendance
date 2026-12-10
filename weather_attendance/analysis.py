@@ -141,7 +141,6 @@ def load_data(data_dir: str = DATA_DIR) -> pd.DataFrame | None:
     if unknown:
         raise ValueError(f"Unknown group label(s) in attendance.csv: {unknown}")
 
-    # Each group meets in a fixed building; join weather on (date, building).
     attendance["building"] = attendance["group"].map(
         lambda g: GROUPS[g]["building"]
     )
@@ -248,7 +247,6 @@ def make_figures(pooled: pd.DataFrame, outdir: str = "figures") -> None:
 
     os.makedirs(outdir, exist_ok=True)
 
-    # Raw attendance with the fitted decay trend, per group.
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
     for ax, (name, group_df) in zip(axes, pooled.groupby("group")):
         group_df = group_df.sort_values("date")
@@ -264,7 +262,6 @@ def make_figures(pooled: pd.DataFrame, outdir: str = "figures") -> None:
     fig.savefig(os.path.join(outdir, "attendance_trend.png"), dpi=150)
     plt.close(fig)
 
-    # Pooled detrended residuals, colored by rain category.
     fig, ax = plt.subplots(figsize=(8, 4))
     for category in ["none", "light", "moderate", "heavy"]:
         subset = pooled[pooled["rain_category"] == category]
@@ -277,7 +274,6 @@ def make_figures(pooled: pd.DataFrame, outdir: str = "figures") -> None:
     fig.savefig(os.path.join(outdir, "residuals_by_rain.png"), dpi=150)
     plt.close(fig)
 
-    # Wind vs. residual attendance.
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.scatter(pooled["wind_max_kmh"], pooled["residual_pct"], s=24)
     ax.set_xlabel("max wind speed (km/h)")
