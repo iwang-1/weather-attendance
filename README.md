@@ -42,4 +42,4 @@ The original observations are not published, so the published p-values above are
 | `tests/` | Offline unit tests |
 | `WRITEUP.md` | The original written analysis |
 
-MIT — see [`LICENSE`](LICENSE).
+MIT - see [`LICENSE`](LICENSE).
